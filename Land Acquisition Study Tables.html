@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Land Acquisition Study - Scope and Suggested Technologies</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1f2937;
+      background: #f3f6fa;
+    }
+    body {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 0 28px 40px;
+      line-height: 1.5;
+    }
+    main {
+      background: #fff;
+      padding: 42px 48px;
+      border: 1px solid #dbe3ec;
+      border-radius: 10px;
+      box-shadow: 0 8px 26px rgba(31, 41, 55, 0.08);
+    }
+    h1 {
+      margin: 0 0 34px;
+      color: #12355b;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+    h2 {
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d9e7f5;
+      color: #174a78;
+      font-size: 22px;
+    }
+    h3 {
+      margin: 24px 0 10px;
+      color: #263f5b;
+      font-size: 17px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 26px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eaf2fa;
+      color: #173b60;
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .scope-table th:first-child,
+    .scope-table td:first-child {
+      width: 23%;
+    }
+    .technology-table th:first-child,
+    .technology-table td:first-child {
+      width: 30%;
+    }
+    @media print {
+      :root { background: #fff; }
+      body { max-width: none; margin: 0; padding: 0; }
+      main { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      h2, h3 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Land Acquisition Study: Scope and Suggested Technologies</h1>
+
+    <section>
+      <h2>1. Real-Time National Land Acquisition &amp; Management System</h2>
+
+      <h3>Scope of Study</h3>
+      <table class="scope-table">
+        <thead>
+          <tr><th>Aspect</th><th>Scope</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Existing System</td><td>Study current land acquisition workflows across Central Ministries, States, and District Authorities, identifying manual processes, data duplication, and operational bottlenecks.</td></tr>
+          <tr><td>Stakeholders</td><td>Include Land Requiring Bodies, Land Acquiring Authorities, District Collectors, State Governments, Central Ministries, Rehabilitation Authorities, Project Implementing Agencies, and policymakers.</td></tr>
+          <tr><td>Workflow Digitization</td><td>Design an end-to-end digital workflow covering proposal submission, scrutiny, approvals, notifications, awards, compensation, possession, and closure.</td></tr>
+          <tr><td>GIS &amp; Geo-tagging</td><td>Integrate GIS-based mapping and geo-tagging of acquired land parcels for spatial visualization and monitoring.</td></tr>
+          <tr><td>Data Standardization</td><td>Develop standardized data formats, master databases, validation mechanisms, and uniform reporting templates for all States and Union Territories.</td></tr>
+          <tr><td>Dashboard &amp; Analytics</td><td>Build real-time project-, district-, state-, and national-level dashboards with analytics, KPIs, and progress indicators.</td></tr>
+          <tr><td>Integration</td><td>Enable API-based integration with land-record systems, cadastral maps, financial systems, GIS platforms, and other relevant government databases.</td></tr>
+          <tr><td>Document Management</td><td>Provide secure digital storage and management of notifications, awards, legal documents, maps, and supporting records.</td></tr>
+          <tr><td>Monitoring &amp; Alerts</td><td>Generate automated alerts for pending approvals, delayed cases, statutory timelines, compensation disbursement, and milestone completion.</td></tr>
+          <tr><td>Reporting</td><td>Generate customizable reports, trend analysis, comparative analytics, and decision-support reports for administrators and policymakers.</td></tr>
+          <tr><td>Security &amp; Governance</td><td>Implement role-based access control, audit trails, secure authentication, encryption, and compliance with Government of India cybersecurity standards.</td></tr>
+          <tr><td>Scalability</td><td>Design for nationwide deployment, multilingual support, and future policy or legislative changes.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Suggested Components-wise Technology</h3>
+      <table class="technology-table">
+        <thead>
+          <tr><th>Component</th><th>Suggested Technology</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Database</td><td>PostgreSQL with PostGIS / MySQL</td></tr>
+          <tr><td>GIS Platform</td><td>GeoServer, OpenLayers, Leaflet, QGIS</td></tr>
+          <tr><td>APIs</td><td>RESTful APIs / GraphQL</td></tr>
+          <tr><td>Cloud Infrastructure</td><td>NIC Cloud (MeghRaj) / AWS / Azure Government Cloud</td></tr>
+          <tr><td>Notification Services</td><td>SMS gateway, email APIs, push notifications</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Predictive Analytics System for Early Detection of Land Acquisition Delays</h2>
+
+      <h3>Scope of Study</h3>
+      <table class="scope-table">
+        <thead>
+          <tr><th>Aspect</th><th>Scope</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Existing System</td><td>Study current project-monitoring mechanisms and identify limitations in detecting potential land acquisition delays.</td></tr>
+          <tr><td>Historical Data Analysis</td><td>Analyze historical land acquisition data to identify recurring patterns, delay indicators, and risk factors affecting project completion.</td></tr>
+          <tr><td>Stakeholders</td><td>Include Land Requiring Bodies, Land Acquiring Authorities, District Administration, State Governments, Central Ministries, Project Implementing Agencies, and policymakers.</td></tr>
+          <tr><td>Data Sources</td><td>Use project timelines, land acquisition records, compensation data, legal case records, GIS data, notifications, approvals, and rehabilitation data.</td></tr>
+          <tr><td>Predictive Modelling</td><td>Develop machine-learning models to forecast delays at different stages of land acquisition using relevant influencing variables.</td></tr>
+          <tr><td>Risk Assessment</td><td>Generate project-wise risk scores and classify projects into high-, medium-, and low-risk categories.</td></tr>
+          <tr><td>Dashboard &amp; Visualization</td><td>Build real-time dashboards displaying predictive insights, delay trends, heat maps, and project performance indicators.</td></tr>
+          <tr><td>Scalability</td><td>Design for nationwide implementation across States and Union Territories, with prediction accuracy improving as new data becomes available.</td></tr>
+          <tr><td>Alerts &amp; Decision Support</td><td>Generate automated alerts for high-risk projects and recommend preventive measures to administrators.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Suggested Components-wise Technology</h3>
+      <table class="technology-table">
+        <thead>
+          <tr><th>Component</th><th>Suggested Technology</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Database</td><td>PostgreSQL with PostGIS / MySQL</td></tr>
+          <tr><td>GIS Platform</td><td>GeoServer, OpenLayers, Leaflet, QGIS</td></tr>
+          <tr><td>APIs</td><td>RESTful APIs / GraphQL</td></tr>
+          <tr><td>Cloud Infrastructure</td><td>NIC Cloud (MeghRaj) / AWS / Azure Government Cloud</td></tr>
+          <tr><td>Data Visualization</td><td>Power BI, Apache Superset, Plotly, Grafana</td></tr>
+          <tr><td>Notification Services</td><td>SMS gateway, email APIs, push notifications</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototype dashboard for national land acquisition management and delay-risk monitoring.">
+  <title>BhoomiSetu | Land Acquisition Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="BhoomiSetu home">
+        <span class="brand-mark">B</span>
+        <span><strong>BhoomiSetu</strong><small>Land acquisition platform</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">OV</span>Overview</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">PR</span>Projects <span class="nav-count" id="project-nav-count">0</span></button>
+        <button class="nav-item" data-view="map"><span class="nav-icon">GI</span>GIS map</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">AN</span>Risk analytics</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="security-note"><span class="security-dot"></span><span><strong>Prototype mode</strong><small>Sample data only</small></span></div>
+        <div class="user-card"><div class="avatar">AD</div><span><strong>Administrator</strong><small>National dashboard</small></span><span class="user-menu">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">National workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search projects..." aria-label="Search projects"></label>
+          <button class="icon-button" id="alerts-button" aria-label="View alerts"><span aria-hidden="true">!</span><i id="alert-count">0</i></button>
+          <div class="top-avatar" aria-label="Administrator">AD</div>
+        </div>
+      </header>
+
+      <div class="prototype-banner"><strong>DEMO ENVIRONMENT</strong><span>Illustrative project records and rule-based risk estimates. Not an official government system or a trained ML model.</span></div>
+
+      <section class="view active" id="view-overview" aria-labelledby="overview-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">NATIONAL MONITORING</p><h1 id="overview-title">Land acquisition overview</h1><p class="page-subtitle">A consolidated view of acquisition progress, delivery risks, and field milestones.</p></div>
+          <button class="button button-primary" data-open-project><span aria-hidden="true">+</span> Create project</button>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Active projects</span><span class="kpi-icon blue">PR</span></div><strong id="kpi-projects">—</strong><small><span class="trend-neutral">National portfolio</span></small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Land acquired</span><span class="kpi-icon green">LA</span></div><strong id="kpi-land">—</strong><small id="kpi-land-caption">of proposed land</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Compensation disbursed</span><span class="kpi-icon amber">IN</span></div><strong id="kpi-compensation">—</strong><small id="kpi-compensation-caption">of assessed amount</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>High-risk projects</span><span class="kpi-icon red">!</span></div><strong id="kpi-high-risk">—</strong><small><span class="trend-alert">Requires timely attention</span></small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel map-panel">
+            <div class="panel-heading"><div><h2>Project locations</h2><p>Project-level overview across States and Union Territories</p></div><button class="text-button" data-view="map">Open GIS map <span aria-hidden="true">→</span></button></div>
+            <div class="map-plot map-plot-compact" id="overview-map" role="img" aria-label="Schematic map plot showing project locations"></div>
+            <div class="map-caption"><span><i class="legend-dot low"></i>Low risk</span><span><i class="legend-dot medium"></i>Medium risk</span><span><i class="legend-dot high"></i>High risk</span><small>Schematic locator; demo coordinates, not cadastral boundaries.</small></div>
+          </article>
+
+          <article class="panel attention-panel">
+            <div class="panel-heading"><div><h2>Needs attention</h2><p>Projects with elevated delay indicators</p></div><span class="heading-chip" id="attention-total">0 items</span></div>
+            <div class="attention-list" id="attention-list"></div>
+            <button class="button button-secondary button-full" data-view="projects">Review project portfolio</button>
+          </article>
+
+          <article class="panel state-panel">
+            <div class="panel-heading"><div><h2>Progress by State</h2><p>Share of proposed land acquired</p></div><button class="text-button" data-view="analytics">View analytics <span aria-hidden="true">→</span></button></div>
+            <div class="state-progress-list" id="state-progress-list"></div>
+          </article>
+
+          <article class="panel milestone-panel">
+            <div class="panel-heading"><div><h2>Portfolio milestones</h2><p>Current stage distribution</p></div></div>
+            <div class="milestone-list" id="milestone-list"></div>
+          </article>
+        </div>
+        <p class="data-footnote">Figures are calculated from the sample records shown in this prototype. Production use requires validated, authorized source data.</p>
+      </section>
+
+      <section class="view" id="view-projects" aria-labelledby="projects-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">PORTFOLIO MANAGEMENT</p><h1 id="projects-title">Project register</h1><p class="page-subtitle">Track proposal-to-possession progress and review explainable delay-risk indicators.</p></div>
+          <button class="button button-primary" data-open-project><span aria-hidden="true">+</span> Create project</button>
+        </div>
+        <div class="toolbar panel">
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search project, district, or State..." aria-label="Search project register"></label>
+          <label class="filter-label">State<select id="state-filter"><option value="">All States</option></select></label>
+          <label class="filter-label">Risk<select id="risk-filter"><option value="">All risk levels</option><option value="High">High risk</option><option value="Medium">Medium risk</option><option value="Low">Low risk</option></select></label>
+          <label class="filter-label">Stage<select id="stage-filter"><option value="">All stages</option></select></label>
+          <button class="button button-secondary" id="clear-filters">Reset</button>
+        </div>
+        <article class="panel table-panel">
+          <div class="panel-heading"><div><h2>Land acquisition projects</h2><p id="project-result-count">Showing all projects</p></div><span class="table-status"><i></i> Updated just now</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Project</th><th>Location</th><th>Land acquired</th><th>Stage</th><th>Delay risk</th><th>Possession</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="projects-table-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="empty-projects"><strong>No matching projects</strong><span>Change the filters or add a new project to continue.</span></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-map" aria-labelledby="map-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">SPATIAL MONITORING</p><h1 id="map-title">GIS project locator</h1><p class="page-subtitle">Explore project locations and compare acquisition risk at a glance.</p></div>
+          <label class="filter-label map-filter">Show<select id="map-risk-filter"><option value="">All risk levels</option><option value="High">High risk</option><option value="Medium">Medium risk</option><option value="Low">Low risk</option></select></label>
+        </div>
+        <article class="panel full-map-panel">
+          <div class="panel-heading"><div><h2>Projects across India</h2><p>Select a marker to see project status and risk drivers.</p></div><span class="heading-chip" id="map-project-count">0 projects</span></div>
+          <div class="map-plot map-plot-large" id="full-map" role="group" aria-label="Interactive schematic plot of project locations"></div>
+          <div class="map-caption"><span><i class="legend-dot low"></i>Low risk</span><span><i class="legend-dot medium"></i>Medium risk</span><span><i class="legend-dot high"></i>High risk</span><small>Illustrative coordinates only. No official boundaries or parcel geometry are included.</small></div>
+        </article>
+        <div class="map-disclaimer"><strong>GIS integration readiness</strong><span>This prototype plots project point coordinates. Production parcel mapping requires authorized cadastral/land-record APIs, a governed coordinate reference system, and verified boundary data.</span></div>
+      </section>
+
+      <section class="view" id="view-analytics" aria-labelledby="analytics-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">PREDICTIVE DECISION SUPPORT</p><h1 id="analytics-title">Delay risk analytics</h1><p class="page-subtitle">Transparent rule-based risk indicators for prioritizing administrative follow-up.</p></div>
+          <span class="model-badge"><i></i> Explainable demo model</span>
+        </div>
+        <div class="analytics-summary">
+          <article class="panel analytics-card"><span>Portfolio delay risk</span><strong id="analytics-average">—</strong><small>Weighted average project score</small></article>
+          <article class="panel analytics-card"><span>Projects at high risk</span><strong id="analytics-high">—</strong><small>Score of 65 or above</small></article>
+          <article class="panel analytics-card"><span>Projects with legal cases</span><strong id="analytics-legal">—</strong><small>Recorded in demo portfolio</small></article>
+          <article class="panel analytics-card"><span>Families affected</span><strong id="analytics-families">—</strong><small>Across listed projects</small></article>
+        </div>
+        <div class="analytics-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Risk distribution</h2><p>Projects grouped by current risk score</p></div></div><div class="risk-distribution" id="risk-distribution"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Most common risk drivers</h2><p>Factors contributing to elevated scores</p></div></div><div class="driver-chart" id="driver-chart"></div></article>
+          <article class="panel analytics-states"><div class="panel-heading"><div><h2>State comparison</h2><p>Average project risk score by State</p></div></div><div class="state-risk-list" id="state-risk-list"></div></article>
+          <article class="panel explain-panel"><div class="panel-heading"><div><h2>How to interpret this view</h2></div></div><p>Each project receives a 0-100 screening score from recorded approval delays, legal disputes, unpaid compensation, R&amp;R progress, and the land acquisition gap. The score is a prioritization aid, not a forecast of statutory outcomes.</p><div class="explain-callout"><strong>Not a trained predictive model</strong><span>No historical cases, model validation, calibrated probabilities, or automatic retraining are included. A production model needs representative, quality-checked outcome data and human oversight.</span></div><button class="text-button" data-view="projects">Review project-level explanations <span aria-hidden="true">→</span></button></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="project-modal" aria-labelledby="project-modal-title">
+    <form id="project-form" class="modal-content">
+      <div class="modal-heading"><div><p class="eyebrow">PORTFOLIO INTAKE</p><h2 id="project-modal-title">Create a project record</h2><p>Enter indicative project information. This prototype stores records in this browser only.</p></div><button class="close-button" type="button" data-close-modal aria-label="Close dialog">×</button></div>
+      <div class="form-grid">
+        <label class="form-field form-span-2">Project name<input name="name" required maxlength="100" placeholder="e.g. State Highway 12 Upgrade"></label>
+        <label class="form-field">State / UT<select name="state" required><option value="">Select State / UT</option></select></label>
+        <label class="form-field">District<input name="district" required maxlength="80" placeholder="District name"></label>
+        <label class="form-field">Project type<select name="projectType" required><option>Highway</option><option>Railway</option><option>Irrigation</option><option>Industrial corridor</option><option>Urban development</option><option>Renewable energy</option><option>Other infrastructure</option></select></label>
+        <label class="form-field">Current stage<select name="stage" required></select></label>
+        <label class="form-field">Land proposed (ha)<input name="landProposed" type="number" min="0.1" step="0.1" required></label>
+        <label class="form-field">Land acquired (ha)<input name="landAcquired" type="number" min="0" step="0.1" value="0" required></label>
+        <label class="form-field">Affected families<input name="affectedFamilies" type="number" min="0" step="1" value="0" required></label>
+        <label class="form-field">Compensation pending (%)<input name="compensationPendingPct" type="number" min="0" max="100" step="1" value="0" required></label>
+        <label class="form-field">Approval delay (days)<input name="approvalDelayDays" type="number" min="0" step="1" value="0" required></label>
+        <label class="form-field">R&amp;R progress (%)<input name="rrProgress" type="number" min="0" max="100" step="1" value="0" required></label>
+        <label class="form-field">Legal dispute recorded?<select name="legalDisputes"><option value="false">No</option><option value="true">Yes</option></select></label>
+      </div>
+      <div class="form-error hidden" id="form-error" role="alert"></div>
+      <div class="modal-actions"><button class="button button-secondary" type="button" data-close-modal>Cancel</button><button class="button button-primary" type="submit">Save project</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal detail-modal" id="detail-modal" aria-labelledby="detail-title">
+    <div class="modal-content" id="detail-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
