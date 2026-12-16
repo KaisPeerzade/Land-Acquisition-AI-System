@@ -1,6 +1,15 @@
 # BhoomiSetu
 
+**A National Land Acquisition Management and GIS-Based Decision-Support Platform**
+
 BhoomiSetu is a full-stack land acquisition management and GIS decision-support project. It provides a foundation for managing infrastructure projects, land parcels, acquisition workflows, user roles and permissions, and geographic parcel visualisation.
+
+The project is aligned with two Smart India Hackathon problem statements:
+
+- **SIH 26016:** Real-Time National Land Acquisition & Management System for End-to-End Digital Monitoring and Decision Support.
+- **SIH 25017:** Predictive Analytics System for Early Detection of Land Acquisition Delays.
+
+The long-term objective is to digitize the land acquisition lifecycle and support early identification of project and parcel-level delays through GIS and validated predictive analytics.
 
 The repository contains a React frontend and a FastAPI backend connected to PostgreSQL with PostGIS.
 
@@ -64,11 +73,9 @@ The project was locally tested with Python 3.15.3, Node.js 26.15.0, PostgreSQL 1
 ## 1. Clone the repository
 
 ```powershell
-git clone https://github.com/YOUR_GITHUB_USERNAME/BhoomiSetu.git
-cd BhoomiSetu
+git clone https://github.com/KaisPeerzade/Land-Acquisition-AI-System.git
+cd Land-Acquisition-AI-System
 ```
-
-Replace the repository URL with your own GitHub repository URL.
 
 ## 2. Set up PostgreSQL and PostGIS
 
@@ -166,11 +173,6 @@ Open a second PowerShell terminal and navigate to the frontend directory:
 
 ```powershell
 cd frontend
-```
-
-Install dependencies:
-
-```powershell
 npm install
 ```
 
@@ -220,7 +222,7 @@ Vite generates the production frontend bundle in `frontend/dist`.
 ## Project structure
 
 ```text
-BhoomiSetu/
+Land-Acquisition-AI-System/
 +-- backend/
 ¦   +-- app/
 ¦   ¦   +-- core/
